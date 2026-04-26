@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DK SPORTS – Premium Jerseys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">DK <span>SPORTS</span></div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Shop</a>
+    <a href="#featured">Deals</a>
+    <a href="#testimonials">Reviews</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-tag">NEW SEASON 2025/26</span>
+    <h1 class="hero-title">WEAR THE<br><em>SPIRIT</em></h1>
+    <p class="hero-sub">Official &amp; Replica Jerseys from the world's greatest clubs. Fast delivery across Bangladesh. 100% authentic fabric.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <button class="btn-outline" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">View Deals</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3>500+</h3><p>JERSEY MODELS</p></div>
+      <div class="stat"><h3>20K+</h3><p>HAPPY CUSTOMERS</p></div>
+      <div class="stat"><h3>64</h3><p>CLUBS COVERED</p></div>
+    </div>
+  </div>
+  <div class="hero-bg-text">SPORTS</div>
+</section>
+
+<!-- ── CATEGORIES ── -->
+<section id="categories">
+  <div class="section-label">BROWSE BY TYPE</div>
+  <h2 class="section-title">SHOP CATEGORIES</h2>
+  <div class="cat-grid">
+    <div class="cat-card"><div class="cat-icon">🏟️</div><h4>Club Jerseys</h4><p>200+ clubs</p></div>
+    <div class="cat-card"><div class="cat-icon">🌍</div><h4>National Teams</h4><p>All nations</p></div>
+    <div class="cat-card"><div class="cat-icon">🔢</div><h4>Custom Print</h4><p>Name &amp; Number</p></div>
+    <div class="cat-card"><div class="cat-icon">🏆</div><h4>Retro Kits</h4><p>Vintage editions</p></div>
+    <div class="cat-card"><div class="cat-icon">👕</div><h4>Training Kits</h4><p>Practice gear</p></div>
+    <div class="cat-card"><div class="cat-icon">🧤</div><h4>GK Jerseys</h4><p>Goalkeeper sets</p></div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section id="products">
+  <div class="section-label">OUR COLLECTION</div>
+  <h2 class="section-title">FEATURED JERSEYS</h2>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('club', this)">Club</button>
+    <button class="filter-btn" onclick="filterProducts('national', this)">National</button>
+    <button class="filter-btn" onclick="filterProducts('retro', this)">Retro</button>
+    <button class="filter-btn" onclick="filterProducts('sale', this)">On Sale</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- ── FEATURED ── -->
+<section id="featured">
+  <div class="featured-body">
+    <div class="section-label">LIMITED TIME</div>
+    <h2 class="section-title">MESSI INTER MIAMI<br>HOME KIT 2025</h2>
+    <div class="featured-discount">🔥 40% OFF — Today Only</div>
+    <p class="featured-sub">Authentic Adidas construction. Official MLS badge. Heat-printed name &amp; number. Limited stock — grab yours before it sells out.</p>
+    <div class="featured-price-wrap">
+      <div>
+        <div class="featured-price">৳ 1,199</div>
+        <div class="featured-old-price">৳ 1,999</div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="addToCartById('miami')">Add to Cart</button>
+  </div>
+  <div class="featured-img-wrap">⚽</div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="section-label">CUSTOMER LOVE</div>
+  <h2 class="section-title">WHAT FANS SAY</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Got my Barcelona home kit within 2 days. Quality is exactly what I expected. The fabric is breathable and the print is sharp.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RA</div>
+        <div><div class="testi-name">Rakibul Alam</div><div class="testi-loc">Dhaka</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Ordered the Argentina World Cup jersey with custom name. It came out perfect. DK Sports is the best jersey shop in BD!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SH</div>
+        <div><div class="testi-name">Sadia Hossain</div><div class="testi-loc">Chittagong</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★☆</div>
+      <p class="testi-text">Great collection. Ordered 3 jerseys — Real Madrid, PSG, and Liverpool. All delivered together. Packaging was clean and solid.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">TI</div>
+        <div><div class="testi-name">Tanvir Islam</div><div class="testi-loc">Sylhet</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section id="newsletter">
+  <div class="section-label">STAY CONNECTED</div>
+  <h2 class="section-title">GET EXCLUSIVE DEALS</h2>
+  <p>Subscribe for early access to new collections and flash sales.</p>
+  <div class="email-form">
+    <input type="email" placeholder="Enter your email address..." />
+    <button type="button">Subscribe</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">DK <span>SPORTS</span></span>
+      <p>Bangladesh's most trusted jersey shop. Authentic kits, fast delivery, and unbeatable prices since 2019.</p>
+    </div>
+    <div class="footer-col">
+      <h5>SHOP</h5>
+      <ul>
+        <li><a href="#">Club Jerseys</a></li>
+        <li><a href="#">National Teams</a></li>
+        <li><a href="#">Custom Print</a></li>
+        <li><a href="#">Retro Kits</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>HELP</h5>
+      <ul>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>CONTACT</h5>
+      <ul>
+        <li><a href="#">01XXXXXXXXX</a></li>
+        <li><a href="#">dk@sports.com</a></li>
+        <li><a href="#">Facebook Page</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Chittagong, BD</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 DK SPORTS. All rights reserved.</p>
+    <div class="socials">
+      <div class="social-btn">f</div>
+      <div class="social-btn">ig</div>
+      <div class="social-btn">yt</div>
+      <div class="social-btn">wa</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── CART SIDEBAR ── -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>YOUR CART</h3>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart"><div class="icon">🛒</div><p>Your cart is empty</p></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display: none;">
+    <div class="cart-total">
+      <span>TOTAL</span>
+      <strong id="cartTotal">৳ 0</strong>
+    </div>
+    <button class="checkout-btn" onclick="handleCheckout()">CHECKOUT NOW</button>
+  </div>
+</div>
+
+<!-- ── PAYMENT SUCCESS MODAL ── -->
+<div class="pay-overlay" id="payOverlay">
+  <div class="pay-modal">
+    <div class="pay-icon">✓</div>
+    <h2 class="pay-title">PAYMENT DONE!</h2>
+    <p class="pay-msg">Thank you for your order. Your jersey is on its way!</p>
+    <button class="pay-close-btn" onclick="closePayment()">CONTINUE SHOPPING</button>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">✓ Added to cart!</div>
+
+<!-- ── JS ── -->
+<script>
+  const products = [
+    { id: 'barca-h',  cat: 'club',     badge: 'NEW',   badgeType: '',     emoji: '🔵🔴', club: 'FC BARCELONA', name: 'Home Kit 2025/26',  meta: 'Dri-FIT · Sizes S–XXL',  price: 1299, oldPrice: 1799 },
+    { id: 'madrid-h', cat: 'club',     badge: 'HOT',   badgeType: 'gold', emoji: '⚪',   club: 'REAL MADRID',  name: 'Home Kit 2025/26',  meta: 'ClimaCool · Sizes S–XXL', price: 1399, oldPrice: null },
+    { id: 'arg',      cat: 'national', badge: 'ICON',  badgeType: '',     emoji: '🇦🇷', club: 'ARGENTINA',    name: 'World Cup Edition', meta: 'Authentic · M–XXL',       price: 1499, oldPrice: 1999 },
+    { id: 'manu-h',   cat: 'club',     badge: 'SALE',  badgeType: '',     emoji: '🔴',   club: 'MAN UNITED',   name: 'Home Kit 2025/26',  meta: 'Adidas · S–XXL',          price:  999, oldPrice: 1399 },
+    { id: 'bra',      cat: 'national', badge: 'NEW',   badgeType: '',     emoji: '🇧🇷', club: 'BRAZIL',       name: 'Copa America 2024', meta: 'Nike · S–XXL',            price: 1299, oldPrice: null },
+    { id: 'dortmund', cat: 'club',     badge: 'SALE',  badgeType: '',     emoji: '🟡',   club: 'BORUSSIA BVB', name: 'Away Kit 2025',     meta: 'Puma · S–XXL',            price:  899, oldPrice: 1299 },
+    { id: 'retro-96', cat: 'retro',    badge: 'RETRO', badgeType: 'gold', emoji: '⚪🔵', club: 'ARGENTINA',    name: 'World Cup 1986',    meta: 'Vintage · M–XL',          price: 1099, oldPrice: null },
+    { id: 'psg-h',    cat: 'club',     badge: 'NEW',   badgeType: '',     emoji: '🔵🔴', club: 'PSG',          name: 'Home Kit 2025/26',  meta: 'Nike · S–XXL',            price: 1399, oldPrice: 1899 },
+  ];
+
+  let cart = [];
+
+  function renderProducts(list) {
+    const grid = document.getElementById('productGrid');
+    if (!list.length) {
+      grid.innerHTML = '<p style="color:var(--gray)">No products found.</p>';
+      return;
+    }
+    grid.innerHTML = list.map(p => `
+      <div class="product-card" data-cat="${p.cat}">
+        <div class="product-img">
+          ${p.badge ? `<span class="badge ${p.badgeType}">${p.badge}</span>` : ''}
+          ${p.emoji}
+        </div>
+        <div class="product-info">
+          <div class="product-club">${p.club}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-meta">${p.meta}</div>
+          <div class="size-tags">
+            <span class="size-tag">S</span>
+            <span class="size-tag">M</span>
+            <span class="size-tag">L</span>
+            <span class="size-tag">XL</span>
+            <span class="size-tag">XXL</span>
+          </div>
+          <div class="price-row">
+            <div class="product-price">
+              ৳ ${p.price.toLocaleString()}
+              ${p.oldPrice ? `<small>৳ ${p.oldPrice.toLocaleString()}</small>` : ''}
+            </div>
+            <button class="add-cart" onclick="addToCart('${p.id}')">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderProducts(products);
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const list = cat === 'all'  ? products
+      : cat === 'sale' ? products.filter(p => p.badge === 'SALE')
+      : products.filter(p => p.cat === cat);
+    renderProducts(list);
+  }
+
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const existing = cart.find(x => x.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ ...p, qty: 1 });
+    updateCart();
+    showToast('Added to cart!');
+  }
+
+  function addToCartById(id) {
+    addToCart(id === 'miami' ? 'psg-h' : id);
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(x => x.id !== id);
+    updateCart();
+  }
+
+  function updateCart() {
+    const count = cart.reduce((a, b) => a + b.qty, 0);
+    const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = '৳ ' + total.toLocaleString();
+    const itemsDiv = document.getElementById('cartItems');
+    const footer   = document.getElementById('cartFooter');
+    if (!cart.length) {
+      itemsDiv.innerHTML = '<div class="empty-cart"><div class="icon">🛒</div><p>Your cart is empty</p></div>';
+      footer.style.display = 'none';
+    } else {
+      itemsDiv.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-img">${item.emoji}</div>
+          <div class="cart-item-info">
+            <h4>${item.club} — ${item.name}</h4>
+            <p>Qty: ${item.qty}</p>
+          </div>
+          <div class="cart-item-price">৳ ${(item.price * item.qty).toLocaleString()}</div>
+          <button class="remove-item" onclick="removeFromCart('${item.id}')">✕</button>
+        </div>
+      `).join('');
+      footer.style.display = 'block';
+    }
+  }
+
+  function toggleCart() {
+    document.getElementById('cartSidebar').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('open');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '✓ ' + msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function handleCheckout() {
+    cart = [];
+    updateCart();
+    toggleCart();
+    document.getElementById('payOverlay').classList.add('open');
+  }
+
+  function closePayment() {
+    document.getElementById('payOverlay').classList.remove('open');
+  }
+
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('size-tag')) {
+      const siblings = e.target.closest('.size-tags').querySelectorAll('.size-tag');
+      siblings.forEach(s => { s.style.borderColor = ''; s.style.color = ''; });
+      e.target.style.borderColor = 'var(--red)';
+      e.target.style.color = 'var(--red)';
+    }
+  });
+</script>
+</body>
+</html>
